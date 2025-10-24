@@ -1,11 +1,16 @@
 package JavaAnotations;
 
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 
-public class UsoAnotations {
+//PRESINDIMOS DEL ARCHIVO XML Y DE LA CLASE  ClassPathXmlApplicationContext para usar en su lugar AnnotationConfigApplicationContext
+public class UsoAnotations  {
     public static void main(String[] args) {
         //USAR XML DE CONFIG
-        ClassPathXmlApplicationContext context=new ClassPathXmlApplicationContext("ApplicationContextAnotations.xml");
+       // ClassPathXmlApplicationContext context=new ClassPathXmlApplicationContext("ApplicationContextAnotations.xml");
+
+        //LEER EL CLASS DE CONFIGURACIÓN
+        AnnotationConfigApplicationContext context=new AnnotationConfigApplicationContext(EmpleadosConfig.class);
 
         //PEDIR EL BEAN
         Empleados2 koni=context.getBean("comercialExperimentado",Empleados2.class);
